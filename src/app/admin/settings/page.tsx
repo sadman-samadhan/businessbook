@@ -72,7 +72,7 @@ export default function ThemeSettingsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 text-xs font-bold text-[#bf1f22] mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 text-xs font-bold text-[var(--primary)] mb-2">
             <Palette className="w-3.5 h-3.5" />
             <span>Theme & Branding Studio</span>
           </div>
@@ -118,7 +118,7 @@ export default function ThemeSettingsPage() {
           {/* Section 1: Store Logo & Favicon */}
           <div className="glass-card p-6 rounded-3xl space-y-4">
             <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-              <ImageIcon className="w-5 h-5 text-[#bf1f22]" />
+              <ImageIcon className="w-5 h-5 text-[var(--primary)]" />
               <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
                 Store Logo & Favicon
               </h2>
@@ -133,7 +133,7 @@ export default function ThemeSettingsPage() {
                   type="text"
                   value={logoUrl}
                   onChange={(e) => setLogoUrl(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#bf1f22]/30 focus:border-[#bf1f22]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/30 focus:border-[var(--primary)]"
                   placeholder="https://example.com/logo.png or /bdiamond-logo.png"
                 />
                 <p className="text-[11px] text-slate-400 mt-1">
@@ -150,11 +150,11 @@ export default function ThemeSettingsPage() {
                     onClick={() => setLogoUrl('/bdiamond-logo.png')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 ${
                       logoUrl === '/bdiamond-logo.png'
-                        ? 'bg-red-50 border-[#bf1f22] text-[#bf1f22]'
+                        ? 'bg-red-50 border-[var(--primary)] text-[var(--primary)]'
                         : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
                     }`}
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#bf1f22]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[var(--primary)]" />
                     <span>B Diamond Luxury Logo</span>
                   </button>
 
@@ -163,7 +163,7 @@ export default function ThemeSettingsPage() {
                     onClick={() => setLogoUrl('')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 ${
                       !logoUrl
-                        ? 'bg-red-50 border-[#bf1f22] text-[#bf1f22]'
+                        ? 'bg-red-50 border-[var(--primary)] text-[var(--primary)]'
                         : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
                     }`}
                   >
@@ -178,7 +178,7 @@ export default function ThemeSettingsPage() {
           {/* Section 2: Featured Branding Image */}
           <div className="glass-card p-6 rounded-3xl space-y-4">
             <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-              <Layout className="w-5 h-5 text-[#bf1f22]" />
+              <Layout className="w-5 h-5 text-[var(--primary)]" />
               <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
                 Featured Branding Photo (Homepage Hero)
               </h2>
@@ -193,7 +193,7 @@ export default function ThemeSettingsPage() {
                   type="text"
                   value={featuredImageUrl}
                   onChange={(e) => setFeaturedImageUrl(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#bf1f22]/30 focus:border-[#bf1f22]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/30 focus:border-[var(--primary)]"
                   placeholder="/bdiamond-hero.png"
                 />
                 <p className="text-[11px] text-slate-400 mt-1">
@@ -210,11 +210,11 @@ export default function ThemeSettingsPage() {
                     onClick={() => setFeaturedImageUrl('/bdiamond-hero.png')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 ${
                       featuredImageUrl === '/bdiamond-hero.png'
-                        ? 'bg-red-50 border-[#bf1f22] text-[#bf1f22]'
+                        ? 'bg-red-50 border-[var(--primary)] text-[var(--primary)]'
                         : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
                     }`}
                   >
-                    <Star className="w-3.5 h-3.5 text-[#bf1f22]" />
+                    <Star className="w-3.5 h-3.5 text-[var(--primary)]" />
                     <span>B Diamond Luxury Interior</span>
                   </button>
 
@@ -223,7 +223,7 @@ export default function ThemeSettingsPage() {
                     onClick={() => setFeaturedImageUrl('https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1200&auto=format&fit=crop')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
                       featuredImageUrl.includes('unsplash')
-                        ? 'bg-red-50 border-[#bf1f22] text-[#bf1f22]'
+                        ? 'bg-red-50 border-[var(--primary)] text-[var(--primary)]'
                         : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
                     }`}
                   >
@@ -237,7 +237,7 @@ export default function ThemeSettingsPage() {
           {/* Section 3: Colors */}
           <div className="glass-card p-6 rounded-3xl space-y-4">
             <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-              <Palette className="w-5 h-5 text-[#bf1f22]" />
+              <Palette className="w-5 h-5 text-[var(--primary)]" />
               <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
                 Basic Color Palette
               </h2>
@@ -309,7 +309,7 @@ export default function ThemeSettingsPage() {
           {/* Section 4: Site Titles */}
           <div className="glass-card p-6 rounded-3xl space-y-4">
             <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-              <Type className="w-5 h-5 text-[#bf1f22]" />
+              <Type className="w-5 h-5 text-[var(--primary)]" />
               <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
                 Site Branding Titles
               </h2>
@@ -348,7 +348,7 @@ export default function ThemeSettingsPage() {
           <div className="sticky top-20 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                <Eye className="w-4 h-4 text-[#bf1f22]" />
+                <Eye className="w-4 h-4 text-[var(--primary)]" />
                 <span>Live Branding Preview</span>
               </h3>
             </div>
@@ -360,7 +360,7 @@ export default function ThemeSettingsPage() {
                 {logoUrl ? (
                   <img src={logoUrl} alt="Logo Preview" className="w-10 h-10 object-contain rounded-xl" />
                 ) : (
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#bf1f22] to-[#ef4444] text-white flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[var(--primary)] to-[#ef4444] text-white flex items-center justify-center font-bold">
                     <Scissors className="w-5 h-5" />
                   </div>
                 )}
@@ -381,7 +381,7 @@ export default function ThemeSettingsPage() {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent p-3 flex flex-col justify-end">
-                  <span className="text-[10px] font-extrabold text-white px-2 py-0.5 rounded-full bg-[#bf1f22] w-fit mb-1">
+                  <span className="text-[10px] font-extrabold text-white px-2 py-0.5 rounded-full bg-[var(--primary)] w-fit mb-1">
                     Featured Branding
                   </span>
                   <p className="text-xs font-bold text-white">{siteName}</p>

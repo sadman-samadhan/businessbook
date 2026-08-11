@@ -92,7 +92,7 @@ export default function ServicesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-xs font-bold text-[#bf1f22] mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-xs font-bold text-[var(--primary)] mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span>API Connected: http://3.6.123.11:3301/api/v1/services</span>
           </div>
@@ -121,7 +121,7 @@ export default function ServicesPage() {
             onClick={() => setSelectedCategory(cat)}
             className={`px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all ${
               selectedCategory === cat
-                ? 'bg-[#bf1f22] text-white shadow-xs'
+                ? 'bg-[var(--primary)] text-white shadow-xs'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
             }`}
           >
@@ -137,14 +137,14 @@ export default function ServicesPage() {
             <div>
               <div className="flex items-start justify-between">
                 <div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-red-50 dark:bg-red-950 text-[#bf1f22] text-[10px] font-extrabold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-red-50 dark:bg-red-950 text-[var(--primary)] text-[10px] font-extrabold">
                     {srv.category}
                   </span>
                   <h3 className="text-base font-extrabold text-slate-900 dark:text-white mt-1.5">
                     {srv.name}
                   </h3>
                 </div>
-                <span className="text-base font-extrabold text-[#bf1f22] dark:text-red-400">
+                <span className="text-base font-extrabold text-[var(--primary)] dark:text-red-400">
                   {srv.price} CAD
                 </span>
               </div>
@@ -160,7 +160,7 @@ export default function ServicesPage() {
               </span>
               <button
                 onClick={() => alert(`Editing service ${srv.name}`)}
-                className="font-bold text-[#bf1f22] hover:underline"
+                className="font-bold text-[var(--primary)] hover:underline"
               >
                 Edit Pricing & Duration
               </button>

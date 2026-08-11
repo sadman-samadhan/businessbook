@@ -26,7 +26,7 @@ export default function CustomerProfilePage() {
       {/* Top Welcome Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/40 text-xs font-bold text-[#bf1f22] dark:text-red-400 mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/40 text-xs font-bold text-[var(--primary)] dark:text-red-400 mb-2">
             <Sparkles className="w-3.5 h-3.5 text-amber-500" />
             <span>B Diamond Customer Portal</span>
           </div>
@@ -67,10 +67,10 @@ export default function CustomerProfilePage() {
         <div className="glass-card p-5 rounded-2xl">
           <div className="flex items-center justify-between text-slate-500">
             <span className="text-xs font-bold">Next Visit</span>
-            <Calendar className="w-4 h-4 text-[#bf1f22]" />
+            <Calendar className="w-4 h-4 text-[var(--primary)]" />
           </div>
           <div className="mt-3">
-            <span className="text-2xl font-extrabold text-[#bf1f22] dark:text-red-400">In 3 Days</span>
+            <span className="text-2xl font-extrabold text-[var(--primary)] dark:text-red-400">In 3 Days</span>
             <p className="text-[11px] font-medium text-slate-400 mt-0.5">Jan 24, 2024 at 10:00 AM</p>
           </div>
         </div>
@@ -106,7 +106,7 @@ export default function CustomerProfilePage() {
           onClick={() => setActiveTab('overview')}
           className={`px-5 py-2 rounded-xl text-xs font-extrabold transition-all ${
             activeTab === 'overview'
-              ? 'bg-[#bf1f22] text-white shadow-md'
+              ? 'bg-[var(--primary)] text-white shadow-md'
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
           }`}
         >
@@ -116,7 +116,7 @@ export default function CustomerProfilePage() {
           onClick={() => setActiveTab('bookings')}
           className={`px-5 py-2 rounded-xl text-xs font-extrabold transition-all ${
             activeTab === 'bookings'
-              ? 'bg-[#bf1f22] text-white shadow-md'
+              ? 'bg-[var(--primary)] text-white shadow-md'
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
           }`}
         >
@@ -126,7 +126,7 @@ export default function CustomerProfilePage() {
           onClick={() => setActiveTab('settings')}
           className={`px-5 py-2 rounded-xl text-xs font-extrabold transition-all ${
             activeTab === 'settings'
-              ? 'bg-[#bf1f22] text-white shadow-md'
+              ? 'bg-[var(--primary)] text-white shadow-md'
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
           }`}
         >
@@ -142,7 +142,7 @@ export default function CustomerProfilePage() {
             <div className="lg:col-span-4 glass-card p-6 rounded-3xl space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-red-50 dark:bg-red-950/50 text-[#bf1f22]">
+                  <div className="p-2.5 rounded-xl bg-red-50 dark:bg-red-950/50 text-[var(--primary)]">
                     <Calendar className="w-5 h-5" />
                   </div>
                   <div>
@@ -167,7 +167,7 @@ export default function CustomerProfilePage() {
                       Bridal Styling & Premium Hair Cut
                     </h4>
                     <p className="text-xs text-slate-500 flex items-center gap-1 mt-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#bf1f22]" />
+                      <MapPin className="w-3.5 h-3.5 text-[var(--primary)]" />
                       Downtown Luxury Branch • B Diamond Salon
                     </p>
                   </div>
@@ -175,11 +175,11 @@ export default function CustomerProfilePage() {
 
                 <div className="flex flex-wrap gap-3">
                   <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300">
-                    <Calendar className="w-3.5 h-3.5 text-[#bf1f22]" />
+                    <Calendar className="w-3.5 h-3.5 text-[var(--primary)]" />
                     <span>Jan 24, 2024</span>
                   </div>
                   <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300">
-                    <Clock className="w-3.5 h-3.5 text-[#bf1f22]" />
+                    <Clock className="w-3.5 h-3.5 text-[var(--primary)]" />
                     <span>10:00 AM - 11:30 AM</span>
                   </div>
                 </div>
@@ -209,10 +209,10 @@ export default function CustomerProfilePage() {
 
               <div className="flex items-center gap-4 mb-6">
                 <div className="relative">
-                  <div className="w-20 h-20 rounded-full overflow-hidden ring-4 ring-red-500/20 bg-gradient-to-tr from-[#bf1f22] to-rose-400 text-white flex items-center justify-center font-extrabold text-2xl">
+                  <div className="w-20 h-20 rounded-full overflow-hidden ring-4 ring-red-500/20 bg-gradient-to-tr from-[var(--primary)] to-rose-400 text-white flex items-center justify-center font-extrabold text-2xl">
                     SJ
                   </div>
-                  <button className="absolute bottom-0 right-0 p-1.5 rounded-full bg-[#bf1f22] text-white shadow-md">
+                  <button className="absolute bottom-0 right-0 p-1.5 rounded-full bg-[var(--primary)] text-white shadow-md">
                     <Camera className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -227,7 +227,7 @@ export default function CustomerProfilePage() {
                       <Star className="w-3 h-3 fill-amber-500" />
                       Gold
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-950 text-[#bf1f22] dark:text-red-400 text-[10px] font-extrabold flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-950 text-[var(--primary)] dark:text-red-400 text-[10px] font-extrabold flex items-center gap-1">
                       <Award className="w-3 h-3" />
                       VIP Platinum
                     </span>
@@ -273,11 +273,11 @@ export default function CustomerProfilePage() {
                     Scalp Treatment & Wash
                   </h4>
                   <p className="text-[11px] text-slate-400">Perfect add-on for your hair cut</p>
-                  <p className="text-xs font-extrabold text-[#bf1f22] dark:text-red-400 mt-1">$45.00 CAD</p>
+                  <p className="text-xs font-extrabold text-[var(--primary)] dark:text-red-400 mt-1">$45.00 CAD</p>
                 </div>
                 <Link
                   href="/customer/book"
-                  className="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 text-slate-700 hover:text-[#bf1f22] flex items-center gap-1 shadow-xs"
+                  className="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 text-slate-700 hover:text-[var(--primary)] flex items-center gap-1 shadow-xs"
                 >
                   <span>Quick Book</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -290,11 +290,11 @@ export default function CustomerProfilePage() {
                     Glossing & Shine Service
                   </h4>
                   <p className="text-[11px] text-slate-400">Keep your hair color vibrant</p>
-                  <p className="text-xs font-extrabold text-[#bf1f22] dark:text-red-400 mt-1">$60.00 CAD</p>
+                  <p className="text-xs font-extrabold text-[var(--primary)] dark:text-red-400 mt-1">$60.00 CAD</p>
                 </div>
                 <Link
                   href="/customer/book"
-                  className="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 text-slate-700 hover:text-[#bf1f22] flex items-center gap-1 shadow-xs"
+                  className="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 text-slate-700 hover:text-[var(--primary)] flex items-center gap-1 shadow-xs"
                 >
                   <span>Quick Book</span>
                   <ChevronRight className="w-3.5 h-3.5" />

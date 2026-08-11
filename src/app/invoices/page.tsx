@@ -165,7 +165,7 @@ export default function InvoicesPage() {
                   <span className="text-xs font-extrabold text-slate-900 dark:text-white">{inv.id}</span>
                   <span className="text-[11px] font-bold text-slate-400">• {inv.customer}</span>
                 </div>
-                <p className="text-xs font-semibold text-[#bf1f22] mt-0.5">{inv.service}</p>
+                <p className="text-xs font-semibold text-[var(--primary)] mt-0.5">{inv.service}</p>
                 <span className="text-[11px] text-slate-400">{inv.date}</span>
               </div>
             </div>

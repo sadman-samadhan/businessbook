@@ -42,7 +42,7 @@ export default function ExpensesPage() {
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-extrabold text-slate-900 dark:text-white">{exp.id}</span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-[#bf1f22]">{exp.category}</span>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-[var(--primary)]">{exp.category}</span>
               </div>
               <p className="text-xs font-semibold text-slate-700 dark:text-slate-200 mt-1">{exp.description}</p>
               <span className="text-[11px] text-slate-400">By: {exp.staff} • {exp.date}</span>

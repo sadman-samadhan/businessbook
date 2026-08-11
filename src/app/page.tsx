@@ -1,142 +1,122 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useRouter } from 'next/navigation';
-import { 
-  Scissors, 
-  ArrowRight, 
-  Sparkles, 
-  CheckCircle2, 
-  UserCheck, 
-  Building2,
-  ChevronRight,
-  Star,
-  Award
+import {
+  Scissors, ArrowRight, Sparkles, CheckCircle2, UserCheck,
+  Building2, ChevronRight, Star
 } from 'lucide-react';
 
 export default function PublicLandingPage() {
-  const { token, user } = useAuth();
+  const { token, user, isLoading } = useAuth();
   const { theme } = useTheme();
   const router = useRouter();
 
-  // If user is already logged in, redirect to their respective portal
-  if (token && user) {
-    if (user.role === 'CUSTOMER') {
-      router.push('/customer/profile');
-    } else {
-      router.push('/admin/dashboard');
+  useEffect(() => {
+    if (!isLoading && token && user) {
+      router.push(user.role === 'CUSTOMER' ? '/customer/profile' : '/admin/dashboard');
     }
-  }
+  }, [token, user, isLoading, router]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
-      {/* Top Public Header */}
-      <header className="sticky top-0 z-50 w-full glass border-b border-slate-200/80 dark:border-slate-800/80 px-6 h-16 flex items-center justify-between shadow-xs">
+    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-col">
+      {/* Header */}
+      <header className="sticky top-0 z-50 w-full bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           {theme.logoUrl ? (
-            <div className="w-10 h-10 rounded-xl overflow-hidden shadow-md shadow-red-900/20 flex items-center justify-center bg-slate-900 border border-slate-800">
-              <img src={theme.logoUrl} alt="Store Logo" className="w-full h-full object-contain p-0.5" />
+            <div className="w-9 h-9 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 flex items-center justify-center bg-white">
+              <img src={theme.logoUrl} alt="Logo" className="w-full h-full object-contain p-0.5" />
             </div>
           ) : (
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#bf1f22] to-[#ef4444] text-white flex items-center justify-center font-bold shadow-md shadow-red-900/20">
-              <Scissors className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-xl bg-[var(--primary)] text-white flex items-center justify-center shadow-sm">
+              <Scissors className="w-4.5 h-4.5" />
             </div>
           )}
           <div>
-            <div className="flex items-center gap-1.5 font-extrabold text-base tracking-tight leading-none">
+            <div className="font-bold text-sm text-slate-900 dark:text-white leading-none">
               {theme.siteName || 'B DIAMOND BEAUTY'}
             </div>
-            <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400">
-              {theme.tagline || 'Salon & Barber OS'}
+            <span className="text-[10px] font-medium text-slate-400 uppercase tracking-wider">
+              {theme.tagline || 'Booking & Invoicing & Staff Management OS'}
             </span>
           </div>
         </div>
 
-        <div className="hidden md:flex items-center gap-8 text-xs font-bold text-slate-600 dark:text-slate-300">
-          <a href="#branding" className="hover:text-[#bf1f22] transition-colors">Featured Branding</a>
-          <a href="#portals" className="hover:text-[#bf1f22] transition-colors">Portals</a>
-          <a href="#features" className="hover:text-[#bf1f22] transition-colors">System OS</a>
+        <div className="hidden md:flex items-center gap-6 text-xs font-medium text-slate-500">
+          <a href="#branding" className="hover:text-[var(--primary)] transition-colors">Branding</a>
+          <a href="#portals" className="hover:text-[var(--primary)] transition-colors">Portals</a>
         </div>
 
         <div className="flex items-center gap-3">
-          <Link
-            href="/login"
-            className="px-4 py-2 rounded-xl text-xs font-extrabold text-slate-700 dark:text-slate-200 hover:text-[#bf1f22] transition-colors"
-          >
+          <Link href="/login" className="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-[var(--primary)] transition-colors">
             Sign In
           </Link>
-          <Link
-            href="/login"
-            className="btn-primary-red px-5 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 shadow-md"
-          >
+          <Link href="/login" className="btn-primary-red px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5">
             <span>Get Started</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative py-16 px-6 max-w-6xl mx-auto text-center flex flex-col items-center justify-center">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-red-500/10 rounded-full blur-[120px] pointer-events-none" />
-
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900/40 text-xs font-extrabold text-[#bf1f22] dark:text-red-400 mb-6 backdrop-blur-md shadow-xs">
-          <Sparkles className="w-4 h-4 text-amber-500" />
-          <span>The All-in-One Salon & Barber Management Platform</span>
+      {/* Hero */}
+      <section className="relative py-20 px-6 max-w-5xl mx-auto text-center flex flex-col items-center">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-50 dark:bg-red-950/30 border border-red-100 dark:border-red-900/30 text-xs font-semibold text-[var(--primary)] mb-8">
+          <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+          <span>All-in-One Salon & Barber Management Platform</span>
         </div>
 
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.1] text-slate-900 dark:text-white max-w-4xl">
-          Complete <span className="gradient-text-red">Booking, Accounting</span> & Staff OS for {theme.siteName || 'B Diamond'}
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15] text-slate-900 dark:text-white max-w-3xl">
+          Complete <span className="gradient-text-red">Booking, Accounting</span> & Staff OS
         </h1>
 
-        <p className="mt-6 max-w-2xl text-sm sm:text-base text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-          Streamline appointment scheduling, cash register invoicing, staff management, and general ledger accounting in one unified platform tailored for Canadian business operations.
+        <p className="mt-5 max-w-xl text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+          Streamline appointment scheduling, cash invoicing, staff management, and general ledger accounting in one unified platform.
         </p>
 
-        <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+        <div className="mt-8 flex flex-col sm:flex-row items-center gap-3">
           <Link
             href="/login?role=admin"
-            className="w-full sm:w-auto btn-primary-red px-8 py-3.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-2 shadow-lg"
+            className="btn-primary-red px-6 py-3 rounded-xl text-sm font-semibold flex items-center gap-2"
           >
             <span>Login as Business Owner</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
-
           <Link
             href="/login?role=customer"
-            className="w-full sm:w-auto px-8 py-3.5 rounded-2xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all shadow-xs flex items-center justify-center gap-2"
+            className="px-6 py-3 rounded-xl text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-300 transition-all flex items-center gap-2"
           >
-            <UserCheck className="w-4 h-4 text-[#bf1f22]" />
+            <UserCheck className="w-4 h-4 text-[var(--primary)]" />
             <span>Login as Customer</span>
           </Link>
         </div>
       </section>
 
-      {/* Featured Branding Photo Section */}
-      <section id="branding" className="py-12 px-6 max-w-6xl mx-auto w-full">
-        <div className="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl group">
+      {/* Featured Branding */}
+      <section id="branding" className="pb-16 px-6 max-w-5xl mx-auto w-full">
+        <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-lg">
           <div className="aspect-[21/9] w-full relative">
             <img
               src={theme.featuredImageUrl || '/bdiamond-hero.png'}
-              alt={`${theme.siteName} Featured Branding`}
-              className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700"
+              alt={`${theme.siteName} Featured`}
+              className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent p-6 sm:p-12 flex flex-col justify-end">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-6 sm:p-10 flex flex-col justify-end">
               <div className="flex items-center gap-2 mb-2">
-                <span className="px-3 py-1 rounded-full bg-[#bf1f22] text-white text-xs font-extrabold flex items-center gap-1.5 shadow-md">
-                  <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
-                  <span>Featured Salon Studio</span>
+                <span className="px-2.5 py-1 rounded-full bg-[var(--primary)] text-white text-[11px] font-semibold flex items-center gap-1">
+                  <Star className="w-3 h-3 fill-amber-300 text-amber-300" />
+                  Featured Salon
                 </span>
-                <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-bold border border-white/30">
-                  Canada Official Client
+                <span className="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm text-white text-[11px] font-medium border border-white/20">
+                  Canada
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white">
                 Welcome to {theme.siteName || 'B Diamond Beauty Salon'}
               </h2>
-              <p className="text-xs sm:text-sm text-slate-300 max-w-xl mt-1">
+              <p className="text-xs text-white/70 max-w-lg mt-1">
                 Experience world-class beauty styling, luxury treatment rooms, and seamless cash-enabled appointments.
               </p>
             </div>
@@ -144,103 +124,59 @@ export default function PublicLandingPage() {
         </div>
       </section>
 
-      {/* Portals Showcase Section */}
-      <section id="portals" className="py-16 px-6 max-w-6xl mx-auto w-full">
-        <div className="text-center mb-12">
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Designed for Both Business Owners & Customers
+      {/* Portals */}
+      <section id="portals" className="py-16 px-6 max-w-5xl mx-auto w-full">
+        <div className="text-center mb-10">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            Designed for Business Owners & Customers
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-2">
-            Select a portal to access specialized features.
-          </p>
+          <p className="text-sm text-slate-500 mt-2">Select a portal to access your features.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Card 1: Business Owner Portal */}
-          <div className="glass-card p-8 rounded-3xl space-y-4 border border-slate-200 dark:border-slate-800 relative group hover:border-[#bf1f22]/50 transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#bf1f22] to-rose-500 text-white flex items-center justify-center font-bold shadow-md">
-              <Building2 className="w-6 h-6" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Admin Portal Card */}
+          <div className="glass-card p-7 rounded-2xl space-y-4 hover:shadow-md transition-shadow">
+            <div className="w-11 h-11 rounded-xl bg-red-50 dark:bg-red-950/30 text-[var(--primary)] flex items-center justify-center">
+              <Building2 className="w-5 h-5" />
             </div>
-
-            <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
-              Business Owner & Admin OS
-            </h3>
-
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Business Owner & Admin OS</h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Full control over salon operations, live calendar, staff schedules, cash invoice recording, general ledger trial balance, business expenses, and payroll.
+              Full control over salon operations, live calendar, staff schedules, cash invoice recording, general ledger, expenses, and payroll.
             </p>
-
-            <ul className="space-y-2 text-xs font-semibold text-slate-700 dark:text-slate-300 pt-2">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                <span>Live Appointments Calendar & Availability Engine</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                <span>Enforced Phase 1 Cash Register & Invoicing</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                <span>Chart of Accounts, Expenses & Staff Payroll</span>
-              </li>
+            <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300 pt-1">
+              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />Live Appointments & Availability</li>
+              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />Cash Register & Invoicing</li>
+              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />Chart of Accounts & Payroll</li>
             </ul>
-
-            <div className="pt-4">
-              <Link
-                href="/login?role=admin"
-                className="btn-primary-red w-full py-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 shadow-md"
-              >
-                <span>Access Admin Portal</span>
-                <ChevronRight className="w-4 h-4" />
-              </Link>
-            </div>
+            <Link href="/login?role=admin" className="btn-primary-red w-full py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 mt-2">
+              Access Admin Portal <ChevronRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
-          {/* Card 2: Customer Portal */}
-          <div className="glass-card p-8 rounded-3xl space-y-4 border border-slate-200 dark:border-slate-800 relative group hover:border-[#bf1f22]/50 transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center font-bold shadow-md">
-              <UserCheck className="w-6 h-6" />
+          {/* Customer Portal Card */}
+          <div className="glass-card p-7 rounded-2xl space-y-4 hover:shadow-md transition-shadow">
+            <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/30 text-amber-600 flex items-center justify-center">
+              <UserCheck className="w-5 h-5" />
             </div>
-
-            <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
-              Customer Profile & Self-Booking Portal
-            </h3>
-
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Customer Self-Booking Portal</h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              A dedicated client portal for booking salon appointments, choosing specialists, checking loyalty points & membership tiers, and managing upcoming visits.
+              Book salon appointments, choose specialists, check loyalty points & membership tiers, and manage upcoming visits.
             </p>
-
-            <ul className="space-y-2 text-xs font-semibold text-slate-700 dark:text-slate-300 pt-2">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                <span>Interactive Self-Service Appointment Wizard</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                <span>Loyalty Points & VIP Gold/Platinum Tier Badges</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                <span>Upcoming Visits & Personalized Recommendations</span>
-              </li>
+            <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300 pt-1">
+              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />Self-Service Appointment Wizard</li>
+              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />Loyalty & VIP Tier Badges</li>
+              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />Upcoming Visits & History</li>
             </ul>
-
-            <div className="pt-4">
-              <Link
-                href="/login?role=customer"
-                className="w-full py-3 rounded-xl text-xs font-extrabold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:bg-slate-800 transition-all flex items-center justify-center gap-2 shadow-md"
-              >
-                <span>Access Customer Portal</span>
-                <ChevronRight className="w-4 h-4" />
-              </Link>
-            </div>
+            <Link href="/login?role=customer" className="w-full py-2.5 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 transition-all flex items-center justify-center gap-2 mt-2">
+              Access Customer Portal <ChevronRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 dark:border-slate-800 py-8 px-6 text-center text-xs text-slate-400">
-        <p>© 2026 {theme.siteName || 'B Diamond Beauty Salon'}. All rights reserved. Developed for Canada Market.</p>
+      <footer className="border-t border-slate-100 dark:border-slate-800 py-6 px-6 text-center text-xs text-slate-400">
+        <p>© 2026 {theme.siteName || 'B Diamond Beauty Salon'}. All rights reserved.</p>
       </footer>
     </div>
   );

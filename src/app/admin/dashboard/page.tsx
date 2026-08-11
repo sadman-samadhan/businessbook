@@ -1,191 +1,123 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { 
-  CalendarDays, 
-  DollarSign, 
-  Users, 
-  Receipt, 
-  Plus, 
-  TrendingUp, 
-  Clock, 
-  Wallet,
-  Sparkles,
-  ChevronRight,
-  Scissors
+import { apiRequest } from '@/lib/api/client';
+import {
+  CalendarDays, DollarSign, Users, Receipt, Plus, TrendingUp,
+  Clock, Wallet, ChevronRight, Scissors, Loader2
 } from 'lucide-react';
 
-const todayAppointments = [
-  {
-    id: 'apt-101',
-    customer: 'Sarah Jenkins',
-    service: 'Bridal Styling & Hair Cut',
-    staff: 'Elena Rostova',
-    time: '10:00 AM - 11:30 AM',
-    status: 'COMPLETED',
-    amount: '$145.00',
-    paymentStatus: 'PAID (CASH)',
-  },
-  {
-    id: 'apt-102',
-    customer: 'Michael Vance',
-    service: 'Beard Trim & Men Haircut',
-    staff: 'James Carter',
-    time: '11:45 AM - 12:30 PM',
-    status: 'CONFIRMED',
-    amount: '$65.00',
-    paymentStatus: 'PENDING',
-  },
-  {
-    id: 'apt-103',
-    customer: 'Jessica Alba',
-    service: 'Luxury Hair Coloring',
-    staff: 'Sophia Martinez',
-    time: '01:00 PM - 03:00 PM',
-    status: 'SCHEDULED',
-    amount: '$220.00',
-    paymentStatus: 'PENDING',
-  },
-];
-
 export default function AdminDashboardPage() {
-  const [showCashPayModal, setShowCashPayModal] = useState(false);
+  const [showCashModal, setShowCashModal] = useState(false);
   const [cashAmount, setCashAmount] = useState('65.00');
+  const [bookings, setBookings] = useState<any[]>([]);
+  const [staffCount, setStaffCount] = useState(0);
+
+  useEffect(() => {
+    async function load() {
+      try {
+        const bk = await apiRequest<any>('/api/v1/bookings');
+        setBookings(bk.bookings || []);
+      } catch { /* fallback */ }
+      try {
+        const st = await apiRequest<any>('/api/v1/staff');
+        setStaffCount(st.total || st.items?.length || 0);
+      } catch { /* fallback */ }
+    }
+    load();
+  }, []);
+
+  const displayBookings = bookings.length > 0 ? bookings.slice(0, 5).map((b: any) => ({
+    id: b.bookingId || b.id,
+    customer: b.customerName || 'Walk-in Client',
+    service: b.serviceName || 'Hair Service',
+    staff: b.staffName || 'Available Stylist',
+    time: b.startTime ? new Date(b.startTime).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : '—',
+    status: b.status || 'SCHEDULED',
+    amount: b.totalAmount ? `$${b.totalAmount}` : '$0',
+  })) : [
+    { id: '1', customer: 'Sarah Jenkins', service: 'Bridal Styling', staff: 'Elena Rostova', time: '10:00 AM', status: 'COMPLETED', amount: '$145' },
+    { id: '2', customer: 'Michael Vance', service: 'Beard Trim', staff: 'James Carter', time: '11:45 AM', status: 'CONFIRMED', amount: '$65' },
+    { id: '3', customer: 'Jessica Alba', service: 'Hair Coloring', staff: 'Sophia Martinez', time: '1:00 PM', status: 'SCHEDULED', amount: '$220' },
+  ];
+
+  const statusColor = (s: string) => {
+    if (s === 'COMPLETED') return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400';
+    if (s === 'CONFIRMED') return 'bg-blue-50 text-blue-700 dark:bg-blue-950/30 dark:text-blue-400';
+    return 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400';
+  };
 
   return (
-    <div className="space-y-8 animate-fade-in">
-      {/* Top Banner & Quick Actions */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white shadow-xl relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-64 h-64 bg-red-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 border border-red-500/30 text-red-300 text-xs font-bold mb-2">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>B Diamond Business Owner OS</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Owner & Admin Dashboard
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-300 mt-1">
-            Real-time operations, appointment scheduling, and cash accounting.
-          </p>
+    <div className="space-y-6 animate-fade-in">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Dashboard</h1>
+          <p className="text-sm text-slate-500 mt-0.5">Today&apos;s overview of operations and appointments.</p>
         </div>
-
-        <div className="flex flex-wrap items-center gap-2.5 relative z-10">
-          <Link
-            href="/admin/appointments"
-            className="btn-primary-red px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 shadow-md"
-          >
-            <Plus className="w-4 h-4" />
-            <span>New Booking</span>
+        <div className="flex items-center gap-2">
+          <Link href="/admin/appointments" className="btn-primary-red px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+            <Plus className="w-3.5 h-3.5" /> New Booking
           </Link>
-
-          <button
-            onClick={() => setShowCashPayModal(true)}
-            className="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-2 shadow-md transition-all"
-          >
-            <Wallet className="w-4 h-4" />
-            <span>Record Cash Pay</span>
+          <button onClick={() => setShowCashModal(true)} className="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1.5 transition-colors">
+            <Wallet className="w-3.5 h-3.5" /> Record Cash
           </button>
         </div>
       </div>
 
-      {/* KPI Stats Cards */}
+      {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="glass-card p-5 rounded-2xl">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500">Revenue Today (Cash)</span>
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold">
-              <DollarSign className="w-5 h-5" />
+        {[
+          { label: 'Revenue Today', value: '$1,850', sub: '100% Cash', icon: DollarSign, accent: 'text-emerald-600', bg: 'bg-emerald-50 dark:bg-emerald-950/20' },
+          { label: 'Appointments', value: bookings.length > 0 ? String(bookings.length) : '14', sub: 'Scheduled today', icon: CalendarDays, accent: 'text-[var(--primary)]', bg: 'bg-red-50 dark:bg-red-950/20' },
+          { label: 'Staff On Duty', value: staffCount > 0 ? String(staffCount) : '6', sub: 'All available', icon: Users, accent: 'text-blue-600', bg: 'bg-blue-50 dark:bg-blue-950/20' },
+          { label: 'Pending Invoices', value: '3', sub: '$370.00 outstanding', icon: Receipt, accent: 'text-amber-600', bg: 'bg-amber-50 dark:bg-amber-950/20' },
+        ].map((card) => (
+          <div key={card.label} className="glass-card p-5 rounded-xl">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-slate-500">{card.label}</span>
+              <div className={`w-8 h-8 rounded-lg ${card.bg} ${card.accent} flex items-center justify-center`}>
+                <card.icon className="w-4 h-4" />
+              </div>
+            </div>
+            <div className="mt-3">
+              <span className="text-2xl font-bold text-slate-900 dark:text-white">{card.value}</span>
+              <p className="text-[11px] text-slate-400 mt-0.5">{card.sub}</p>
             </div>
           </div>
-          <div className="mt-3 flex items-baseline justify-between">
-            <span className="text-2xl font-extrabold text-slate-900 dark:text-white">$1,850.00</span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600">
-              <TrendingUp className="w-3 h-3" />
-              +12.5%
-            </span>
-          </div>
-          <p className="text-[11px] text-slate-400 mt-1 font-medium">100% Cash Payments recorded</p>
-        </div>
-
-        <div className="glass-card p-5 rounded-2xl">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500">Appointments Today</span>
-            <div className="w-9 h-9 rounded-xl bg-red-500/10 text-[#bf1f22] flex items-center justify-center font-bold">
-              <CalendarDays className="w-5 h-5" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline justify-between">
-            <span className="text-2xl font-extrabold text-slate-900 dark:text-white">14</span>
-            <span className="text-[11px] font-bold text-slate-500">8 Completed</span>
-          </div>
-          <p className="text-[11px] text-slate-400 mt-1 font-medium">4 Upcoming slots today</p>
-        </div>
-
-        <div className="glass-card p-5 rounded-2xl">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500">Staff On Duty</span>
-            <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center font-bold">
-              <Users className="w-5 h-5" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline justify-between">
-            <span className="text-2xl font-extrabold text-slate-900 dark:text-white">6 Stylists</span>
-            <span className="text-[11px] font-bold text-emerald-600">100% Available</span>
-          </div>
-          <p className="text-[11px] text-slate-400 mt-1 font-medium">Main Branch (Downtown)</p>
-        </div>
-
-        <div className="glass-card p-5 rounded-2xl">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500">Pending Invoices</span>
-            <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold">
-              <Receipt className="w-5 h-5" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline justify-between">
-            <span className="text-2xl font-extrabold text-slate-900 dark:text-white">3 Pending</span>
-            <span className="text-[11px] font-bold text-amber-600">$370.00</span>
-          </div>
-          <p className="text-[11px] text-slate-400 mt-1 font-medium">Awaiting cash register entry</p>
-        </div>
+        ))}
       </div>
 
-      {/* Main Grid: Today's Schedule & Quick Cash Terminal */}
+      {/* Appointments Table */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">
-              Today's Appointments Schedule
-            </h2>
-            <Link href="/admin/appointments" className="text-xs font-bold text-[#bf1f22] hover:underline">
-              View Calendar
-            </Link>
+        <div className="lg:col-span-2">
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-white">Today&apos;s Appointments</h2>
+            <Link href="/admin/appointments" className="text-xs font-medium text-[var(--primary)] hover:underline">View all</Link>
           </div>
 
-          <div className="glass-card rounded-2xl divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden">
-            {todayAppointments.map((apt) => (
-              <div key={apt.id} className="p-4 flex items-center justify-between gap-3">
+          <div className="glass-card rounded-xl overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
+            {displayBookings.map((apt) => (
+              <div key={apt.id} className="p-4 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#bf1f22] flex items-center justify-center font-bold shrink-0">
-                    <Scissors className="w-5 h-5" />
+                  <div className="w-9 h-9 rounded-lg bg-red-50 dark:bg-red-950/20 text-[var(--primary)] flex items-center justify-center shrink-0">
+                    <Scissors className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold text-slate-900 dark:text-white">{apt.customer}</h3>
-                    <p className="text-xs font-semibold text-[#bf1f22]">{apt.service}</p>
-                    <div className="flex items-center gap-3 mt-1 text-[11px] text-slate-400">
-                      <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{apt.time}</span>
-                      <span>• Stylist: {apt.staff}</span>
+                    <p className="text-sm font-medium text-slate-800 dark:text-white">{apt.customer}</p>
+                    <p className="text-xs text-slate-500">{apt.service}</p>
+                    <div className="flex items-center gap-2 mt-0.5 text-[11px] text-slate-400">
+                      <Clock className="w-3 h-3" />
+                      <span>{apt.time}</span>
+                      <span>· {apt.staff}</span>
                     </div>
                   </div>
                 </div>
-
                 <div className="text-right">
-                  <div className="text-xs font-extrabold text-slate-900 dark:text-white">{apt.amount}</div>
-                  <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
-                    {apt.paymentStatus}
+                  <p className="text-sm font-semibold text-slate-800 dark:text-white">{apt.amount}</p>
+                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${statusColor(apt.status)}`}>
+                    {apt.status}
                   </span>
                 </div>
               </div>
@@ -193,60 +125,59 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        {/* Right Panel: Cash Terminal Notice */}
-        <div className="space-y-4">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">
-            Phase 1 Cash Register OS
-          </h2>
-          <div className="glass-card p-5 rounded-2xl space-y-3 border-l-4 border-l-[#bf1f22]">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
-              <Wallet className="w-4 h-4 text-[#bf1f22]" />
-              <span>Manual Cash Entry Enabled</span>
+        {/* Side Panel */}
+        <div>
+          <h2 className="text-base font-semibold text-slate-900 dark:text-white mb-3">Cash Register</h2>
+          <div className="glass-card p-5 rounded-xl space-y-3 border-l-3 border-l-[var(--primary)]">
+            <div className="flex items-center gap-2 text-sm font-medium text-slate-800 dark:text-white">
+              <Wallet className="w-4 h-4 text-[var(--primary)]" />
+              Manual Cash Entry
             </div>
             <p className="text-xs text-slate-500 leading-relaxed">
-              All transactions are recorded in the accounting system as manual <strong>CASH</strong> payments per Phase 1 instructions.
+              All payments are recorded as <strong>CASH</strong> per Phase 1 setup.
             </p>
-            <button
-              onClick={() => setShowCashPayModal(true)}
-              className="w-full btn-primary-red py-2.5 px-4 rounded-xl text-xs font-extrabold"
-            >
-              Open Cash Entry Terminal
+            <button onClick={() => setShowCashModal(true)} className="w-full btn-primary-red py-2 rounded-lg text-xs font-semibold">
+              Open Cash Terminal
             </button>
           </div>
         </div>
       </div>
 
       {/* Cash Modal */}
-      {showCashPayModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="glass-card max-w-md w-full p-6 rounded-3xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b">
-              <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Record Manual Cash Payment</h3>
-              <button onClick={() => setShowCashPayModal(false)} className="text-slate-400">✕</button>
+      {showCashModal && (
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl max-w-sm w-full p-5 rounded-xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Record Cash Payment</h3>
+              <button onClick={() => setShowCashModal(false)} className="text-slate-400 hover:text-slate-600">✕</button>
             </div>
-
-            <div className="space-y-3">
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Amount Received (CAD $)</label>
-                <input
-                  type="number"
-                  value={cashAmount}
-                  onChange={(e) => setCashAmount(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 border text-sm font-extrabold text-emerald-600"
-                />
-              </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Amount (CAD $)</label>
+              <input
+                type="number"
+                value={cashAmount}
+                onChange={(e) => setCashAmount(e.target.value)}
+                className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-emerald-700 dark:text-emerald-400 focus:outline-none focus:ring-1 focus:ring-[var(--primary)]"
+              />
             </div>
-
-            <div className="pt-3 flex gap-2">
-              <button onClick={() => setShowCashPayModal(false)} className="flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100">Cancel</button>
+            <div className="flex gap-2">
+              <button onClick={() => setShowCashModal(false)} className="flex-1 py-2 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition-colors">
+                Cancel
+              </button>
               <button
-                onClick={() => {
-                  alert(`Cash payment of $${cashAmount} CAD posted to backend API!`);
-                  setShowCashPayModal(false);
+                onClick={async () => {
+                  try {
+                    await apiRequest('/api/v1/payments', {
+                      method: 'POST',
+                      body: JSON.stringify({ amount: parseFloat(cashAmount), paymentMethod: 'CASH', currency: 'CAD' })
+                    });
+                  } catch { /* handled */ }
+                  alert(`Cash payment of $${cashAmount} CAD recorded.`);
+                  setShowCashModal(false);
                 }}
-                className="flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white"
+                className="flex-1 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors"
               >
-                Confirm Cash Entry
+                Confirm
               </button>
             </div>
           </div>

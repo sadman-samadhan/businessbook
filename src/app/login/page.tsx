@@ -3,7 +3,7 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
-import { Scissors, Lock, User, ArrowRight, CheckCircle2, Building2, UserCheck } from 'lucide-react';
+import { Scissors, Lock, User, ArrowRight, Building2, UserCheck } from 'lucide-react';
 
 function LoginContent() {
   const router = useRouter();
@@ -33,11 +33,7 @@ function LoginContent() {
     setErrorMsg('');
     try {
       await login(userid, password, selectedRole);
-      if (selectedRole === 'CUSTOMER') {
-        router.push('/customer/profile');
-      } else {
-        router.push('/admin/dashboard');
-      }
+      router.push(selectedRole === 'CUSTOMER' ? '/customer/profile' : '/admin/dashboard');
     } catch (err: any) {
       setErrorMsg(err.message || 'Login failed. Please check credentials.');
     } finally {
@@ -46,122 +42,97 @@ function LoginContent() {
   };
 
   return (
-    <div className="max-w-md w-full glass-card p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl relative overflow-hidden">
-      <div className="absolute -top-16 -right-16 w-32 h-32 bg-red-500/20 rounded-full blur-2xl pointer-events-none" />
-
-      {/* Brand Header */}
+    <div className="max-w-sm w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-7 rounded-2xl shadow-lg">
+      {/* Brand */}
       <div className="text-center mb-6">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#bf1f22] to-[#ef4444] text-white shadow-lg shadow-red-900/30 mb-3">
-          <Scissors className="w-7 h-7" />
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[var(--primary)] text-white shadow-sm mb-3">
+          <Scissors className="w-6 h-6" />
         </div>
-        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          B DIAMOND <span className="gradient-text-red">BEAUTY</span>
+        <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+          B DIAMOND <span className="text-[var(--primary)]">BEAUTY</span>
         </h1>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-          Sign in to access your portal
-        </p>
+        <p className="text-xs text-slate-500 mt-1">Sign in to access your portal</p>
       </div>
 
-      {/* Role Options */}
-      <div className="grid grid-cols-2 gap-2.5 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-2xl mb-6">
+      {/* Role Picker */}
+      <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl mb-5">
         <button
           type="button"
-          onClick={() => {
-            setSelectedRole('ADMIN');
-            setUserid('admin@system.com');
-          }}
-          className={`py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 ${
-            selectedRole === 'ADMIN'
-              ? 'bg-gradient-to-r from-[#bf1f22] to-[#dc2626] text-white shadow-md'
+          onClick={() => { setSelectedRole('ADMIN'); setUserid('admin@system.com'); }}
+          className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ${selectedRole === 'ADMIN'
+              ? 'bg-[var(--primary)] text-white shadow-sm'
               : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
-          }`}
+            }`}
         >
-          <Building2 className="w-4 h-4" />
-          <span>Business Owner</span>
+          <Building2 className="w-3.5 h-3.5" />
+          Business Owner
         </button>
-
         <button
           type="button"
-          onClick={() => {
-            setSelectedRole('CUSTOMER');
-            setUserid('sarah.j@example.com');
-          }}
-          className={`py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 ${
-            selectedRole === 'CUSTOMER'
-              ? 'bg-gradient-to-r from-[#bf1f22] to-[#dc2626] text-white shadow-md'
+          onClick={() => { setSelectedRole('CUSTOMER'); setUserid('sarah.j@example.com'); }}
+          className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ${selectedRole === 'CUSTOMER'
+              ? 'bg-[var(--primary)] text-white shadow-sm'
               : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
-          }`}
+            }`}
         >
-          <UserCheck className="w-4 h-4" />
-          <span>Customer</span>
+          <UserCheck className="w-3.5 h-3.5" />
+          Customer
         </button>
       </div>
 
       {errorMsg && (
-        <div className="mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/40 text-xs font-semibold text-red-600 dark:text-red-400">
+        <div className="mb-4 p-3 rounded-lg bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/30 text-xs font-medium text-red-600 dark:text-red-400">
           {errorMsg}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-            {selectedRole === 'ADMIN' ? 'Owner / Admin User ID' : 'Customer Email'}
+          <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+            {selectedRole === 'ADMIN' ? 'Admin User ID' : 'Customer Email'}
           </label>
           <div className="relative">
-            <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <input
               type="text"
               required
               value={userid}
               onChange={(e) => setUserid(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#bf1f22]/30 focus:border-[#bf1f22]"
+              className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[var(--primary)] focus:border-[var(--primary)]"
               placeholder={selectedRole === 'ADMIN' ? 'admin@system.com' : 'sarah.j@example.com'}
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-            Password
-          </label>
+          <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Password</label>
           <div className="relative">
-            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <input
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#bf1f22]/30 focus:border-[#bf1f22]"
+              className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[var(--primary)] focus:border-[var(--primary)]"
               placeholder="••••••••"
             />
           </div>
         </div>
 
-        <div className="pt-2">
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full btn-primary-red py-3 px-4 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 shadow-lg disabled:opacity-50"
-          >
-            {isSubmitting ? (
-              <span>Signing in to API...</span>
-            ) : (
-              <>
-                <span>Login as {selectedRole === 'ADMIN' ? 'Business Owner' : 'Customer'}</span>
-                <ArrowRight className="w-4 h-4" />
-              </>
-            )}
-          </button>
-        </div>
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full btn-primary-red py-2.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-50"
+        >
+          {isSubmitting ? 'Signing in...' : (
+            <>Login as {selectedRole === 'ADMIN' ? 'Business Owner' : 'Customer'} <ArrowRight className="w-4 h-4" /></>
+          )}
+        </button>
       </form>
 
-      <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 text-center">
-        <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center justify-center gap-1">
-          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-          <span>Connected to Auth Service API (port 3302)</span>
-        </p>
-      </div>
+      <p className="mt-5 text-center text-[11px] text-slate-400">
+        Connected to Auth Service (port 3302)
+      </p>
     </div>
   );
 }
@@ -169,7 +140,7 @@ function LoginContent() {
 export default function LoginPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-4">
-      <Suspense fallback={<div className="text-xs font-bold text-[#bf1f22]">Loading Login Portal...</div>}>
+      <Suspense fallback={<div className="text-xs text-slate-500">Loading...</div>}>
         <LoginContent />
       </Suspense>
     </div>

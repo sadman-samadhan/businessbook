@@ -56,9 +56,9 @@ export default function CustomersPage() {
       {/* Customer Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {filtered.map((cst) => (
-          <div key={cst.id} className="glass-card p-5 rounded-3xl flex items-center justify-between hover:border-[#bf1f22]/50 transition-all">
+          <div key={cst.id} className="glass-card p-5 rounded-3xl flex items-center justify-between hover:border-[var(--primary)]/50 transition-all">
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#bf1f22] to-rose-400 text-white flex items-center justify-center font-extrabold text-sm shrink-0">
+              <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[var(--primary)] to-rose-400 text-white flex items-center justify-center font-extrabold text-sm shrink-0">
                 {cst.name.charAt(0)}
               </div>
               <div>
@@ -79,7 +79,7 @@ export default function CustomersPage() {
 
             <Link
               href="/customer/profile"
-              className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#bf1f22] hover:text-white transition-colors text-slate-500"
+              className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[var(--primary)] hover:text-white transition-colors text-slate-500"
             >
               <ChevronRight className="w-4 h-4" />
             </Link>

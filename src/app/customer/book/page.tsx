@@ -55,13 +55,13 @@ export default function CustomerBookPage() {
       <div className="flex items-center justify-between">
         <Link
           href="/customer/profile"
-          className="flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#bf1f22]"
+          className="flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[var(--primary)]"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Profile</span>
         </Link>
 
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/40 text-xs font-bold text-[#bf1f22]">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/40 text-xs font-bold text-[var(--primary)]">
           <Scissors className="w-3.5 h-3.5" />
           <span>B Diamond Online Booking</span>
         </div>
@@ -71,16 +71,16 @@ export default function CustomerBookPage() {
       <div className="glass-card p-6 sm:p-8 rounded-3xl space-y-6">
         {/* Progress Tracker */}
         <div className="grid grid-cols-4 gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
-          <div className={`text-center py-1 border-b-2 text-xs font-extrabold ${step >= 1 ? 'border-[#bf1f22] text-[#bf1f22]' : 'border-transparent text-slate-400'}`}>
+          <div className={`text-center py-1 border-b-2 text-xs font-extrabold ${step >= 1 ? 'border-[var(--primary)] text-[var(--primary)]' : 'border-transparent text-slate-400'}`}>
             1. Service
           </div>
-          <div className={`text-center py-1 border-b-2 text-xs font-extrabold ${step >= 2 ? 'border-[#bf1f22] text-[#bf1f22]' : 'border-transparent text-slate-400'}`}>
+          <div className={`text-center py-1 border-b-2 text-xs font-extrabold ${step >= 2 ? 'border-[var(--primary)] text-[var(--primary)]' : 'border-transparent text-slate-400'}`}>
             2. Specialist
           </div>
-          <div className={`text-center py-1 border-b-2 text-xs font-extrabold ${step >= 3 ? 'border-[#bf1f22] text-[#bf1f22]' : 'border-transparent text-slate-400'}`}>
+          <div className={`text-center py-1 border-b-2 text-xs font-extrabold ${step >= 3 ? 'border-[var(--primary)] text-[var(--primary)]' : 'border-transparent text-slate-400'}`}>
             3. Date & Slot
           </div>
-          <div className={`text-center py-1 border-b-2 text-xs font-extrabold ${step >= 4 ? 'border-[#bf1f22] text-[#bf1f22]' : 'border-transparent text-slate-400'}`}>
+          <div className={`text-center py-1 border-b-2 text-xs font-extrabold ${step >= 4 ? 'border-[var(--primary)] text-[var(--primary)]' : 'border-transparent text-slate-400'}`}>
             4. Confirm
           </div>
         </div>
@@ -98,7 +98,7 @@ export default function CustomerBookPage() {
                   onClick={() => setSelectedService(srv)}
                   className={`p-4 rounded-2xl border cursor-pointer transition-all ${
                     selectedService.id === srv.id
-                      ? 'border-[#bf1f22] bg-red-50/50 dark:bg-red-950/30 ring-2 ring-[#bf1f22]/20'
+                      ? 'border-[var(--primary)] bg-red-50/50 dark:bg-red-950/30 ring-2 ring-[var(--primary)]/20'
                       : 'border-slate-200 dark:border-slate-700 hover:border-slate-300'
                   }`}
                 >
@@ -106,7 +106,7 @@ export default function CustomerBookPage() {
                     <h3 className="text-xs font-extrabold text-slate-900 dark:text-white">
                       {srv.name}
                     </h3>
-                    <span className="text-xs font-extrabold text-[#bf1f22]">{srv.price}</span>
+                    <span className="text-xs font-extrabold text-[var(--primary)]">{srv.price}</span>
                   </div>
                   <div className="flex items-center gap-2 mt-2 text-[11px] text-slate-400">
                     <Clock className="w-3.5 h-3.5 text-slate-400" />
@@ -142,11 +142,11 @@ export default function CustomerBookPage() {
                   onClick={() => setSelectedStaff(stf)}
                   className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-center gap-3 ${
                     selectedStaff.id === stf.id
-                      ? 'border-[#bf1f22] bg-red-50/50 dark:bg-red-950/30 ring-2 ring-[#bf1f22]/20'
+                      ? 'border-[var(--primary)] bg-red-50/50 dark:bg-red-950/30 ring-2 ring-[var(--primary)]/20'
                       : 'border-slate-200 dark:border-slate-700 hover:border-slate-300'
                   }`}
                 >
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#bf1f22] to-rose-400 text-white flex items-center justify-center font-bold text-xs shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[var(--primary)] to-rose-400 text-white flex items-center justify-center font-bold text-xs shrink-0">
                     {stf.name.charAt(0)}
                   </div>
                   <div>
@@ -208,8 +208,8 @@ export default function CustomerBookPage() {
                     onClick={() => setSelectedTime(slot)}
                     className={`py-2 px-2 rounded-xl text-xs font-extrabold border transition-all ${
                       selectedTime === slot
-                        ? 'bg-[#bf1f22] text-white border-[#bf1f22] shadow-sm'
-                        : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#bf1f22]'
+                        ? 'bg-[var(--primary)] text-white border-[var(--primary)] shadow-sm'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[var(--primary)]'
                     }`}
                   >
                     {slot}
@@ -266,7 +266,7 @@ export default function CustomerBookPage() {
                   </div>
                   <div className="flex justify-between text-xs font-semibold">
                     <span className="text-slate-400">Date & Time:</span>
-                    <span className="font-extrabold text-[#bf1f22]">{selectedDate} at {selectedTime}</span>
+                    <span className="font-extrabold text-[var(--primary)]">{selectedDate} at {selectedTime}</span>
                   </div>
                   <div className="flex justify-between text-xs font-semibold">
                     <span className="text-slate-400">Branch Location:</span>

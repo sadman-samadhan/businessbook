@@ -22,14 +22,14 @@ export default function AdminLayout({
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950">
-        <div className="text-xs font-bold text-[#bf1f22] animate-pulse">Loading B Diamond Admin OS...</div>
+      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-slate-950">
+        <div className="text-xs font-semibold text-[var(--primary)] animate-pulse">Loading B Diamond Admin OS...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-slate-950">
       <Navbar />
       <div className="flex min-h-[calc(100vh-4rem)]">
         <Sidebar />

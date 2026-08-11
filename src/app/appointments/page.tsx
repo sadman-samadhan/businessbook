@@ -189,7 +189,7 @@ export default function AppointmentsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#bf1f22]/10 text-xs font-bold text-[#bf1f22] mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--primary)]/10 text-xs font-bold text-[var(--primary)] mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Connected to API: http://3.6.123.11:3301/api/v1/bookings</span>
           </div>
@@ -233,7 +233,7 @@ export default function AppointmentsPage() {
               onClick={() => setFilterStatus(st)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                 filterStatus === st
-                  ? 'bg-[#bf1f22] text-white shadow-xs'
+                  ? 'bg-[var(--primary)] text-white shadow-xs'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
               }`}
             >
@@ -248,7 +248,7 @@ export default function AppointmentsPage() {
         {filtered.map((apt) => (
           <div key={apt.id} className="p-4 hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/40 text-[#bf1f22] flex items-center justify-center font-bold shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/40 text-[var(--primary)] flex items-center justify-center font-bold shrink-0">
                 <Scissors className="w-5 h-5" />
               </div>
               <div>
@@ -258,10 +258,10 @@ export default function AppointmentsPage() {
                   </h3>
                   <span className="text-[10px] text-slate-400 font-bold">#{apt.id}</span>
                 </div>
-                <p className="text-xs font-semibold text-[#bf1f22]">{apt.service}</p>
+                <p className="text-xs font-semibold text-[var(--primary)]">{apt.service}</p>
                 <div className="flex flex-wrap items-center gap-3 mt-1 text-[11px] text-slate-400">
                   <span className="flex items-center gap-1 font-bold text-slate-700 dark:text-slate-300">
-                    <CalendarIcon className="w-3 h-3 text-[#bf1f22]" />
+                    <CalendarIcon className="w-3 h-3 text-[var(--primary)]" />
                     Date: {apt.date}
                   </span>
                   <span className="flex items-center gap-1">
@@ -362,7 +362,7 @@ export default function AppointmentsPage() {
                     required
                     value={formDate}
                     onChange={(e) => setFormDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-extrabold text-[#bf1f22]"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-extrabold text-[var(--primary)]"
                   />
                 </div>
               </div>
@@ -415,7 +415,7 @@ export default function AppointmentsPage() {
           <div className="glass-card max-w-lg w-full p-6 rounded-3xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <Pencil className="w-4 h-4 text-[#bf1f22]" />
+                <Pencil className="w-4 h-4 text-[var(--primary)]" />
                 <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                   Edit Booking #{editingApt.id}
                 </h3>
@@ -439,7 +439,7 @@ export default function AppointmentsPage() {
                 <select
                   value={formStatus}
                   onChange={(e) => setFormStatus(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border text-xs font-extrabold text-[#bf1f22]"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border text-xs font-extrabold text-[var(--primary)]"
                 >
                   <option value="SCHEDULED">SCHEDULED</option>
                   <option value="CONFIRMED">CONFIRMED</option>
@@ -457,7 +457,7 @@ export default function AppointmentsPage() {
                     type="date"
                     value={formDate}
                     onChange={(e) => setFormDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-extrabold text-[#bf1f22]"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-extrabold text-[var(--primary)]"
                   />
                 </div>
 

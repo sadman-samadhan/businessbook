@@ -38,17 +38,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [tenantId] = useState(DEFAULT_TENANT_ID);
   const [branchId] = useState(DEFAULT_BRANCH_ID);
 
+  // Restore session on mount
   useEffect(() => {
-    const existingToken = getStoredToken();
-    const storedUser = localStorage.getItem('user_info');
-
-    if (existingToken && storedUser) {
-      setToken(existingToken);
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch {
-        setUser(null);
-      }
+    const t = getStoredToken();
+    const u = localStorage.getItem('user_info');
+    if (t && u) {
+      setToken(t);
+      try { setUser(JSON.parse(u)); } catch { setUser(null); }
     }
     setIsLoading(false);
   }, []);
@@ -66,35 +62,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         body: JSON.stringify({ userid, password }),
       });
 
-      if (data.access_token) {
-        setStoredToken(data.access_token);
-        if (data.refresh_token) {
-          localStorage.setItem('auth_refresh_token', data.refresh_token);
-        }
-        setToken(data.access_token);
+      if (!data.access_token) throw new Error('No access token received.');
 
-        let userProfile: UserProfile = {
-          name: targetRole === 'ADMIN' ? 'B Diamond Business Owner' : 'Sarah Jenkins',
-          userid: userid,
-          email: userid,
-          role: targetRole,
-        };
+      setStoredToken(data.access_token);
+      if (data.refresh_token) localStorage.setItem('auth_refresh_token', data.refresh_token);
+      setToken(data.access_token);
 
-        try {
-          const resUser = await apiRequest<UserProfile>('/users/me', { isAuthService: true });
-          if (resUser && resUser.name) {
-            userProfile = {
-              ...resUser,
-              role: targetRole,
-            };
-          }
-        } catch {
-          // Keep default profile
-        }
+      // Build profile
+      let profile: UserProfile = {
+        name: targetRole === 'ADMIN' ? 'B Diamond Business Owner' : userid.split('@')[0],
+        userid, email: userid, role: targetRole,
+      };
 
-        setUser(userProfile);
-        localStorage.setItem('user_info', JSON.stringify(userProfile));
-      }
+      try {
+        const me = await apiRequest<any>('/users/me', { isAuthService: true });
+        if (me?.name) profile = { ...me, role: targetRole };
+      } catch { /* keep default */ }
+
+      setUser(profile);
+      localStorage.setItem('user_info', JSON.stringify(profile));
     } finally {
       setIsLoading(false);
     }
@@ -104,40 +90,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     removeStoredToken();
     setToken(null);
     setUser(null);
-    router.push('/login');
+    if (typeof window !== 'undefined') window.location.href = '/login';
   };
 
   const setUserRole = (role: 'ADMIN' | 'CUSTOMER' | 'STAFF') => {
     if (user) {
-      const updated = { ...user, role };
-      setUser(updated);
-      localStorage.setItem('user_info', JSON.stringify(updated));
+      const u = { ...user, role };
+      setUser(u);
+      localStorage.setItem('user_info', JSON.stringify(u));
     }
   };
 
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        token,
-        isAuthenticated: !!token,
-        isLoading,
-        tenantId,
-        branchId,
-        login,
-        logout,
-        setUserRole,
-      }}
-    >
+    <AuthContext.Provider value={{ user, token, isAuthenticated: !!token, isLoading, tenantId, branchId, login, logout, setUserRole }}>
       {children}
     </AuthContext.Provider>
   );
 }
 
 export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
-  return context;
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error('useAuth must be used within AuthProvider');
+  return ctx;
 }
